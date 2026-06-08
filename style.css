@@ -165,11 +165,27 @@ button:hover {
   border-radius: 20px;
   padding: 50px;
   text-align: center;
+  transition: 0.3s;
+}
+
+.upload-area:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .upload-icon {
   font-size: 70px;
   margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 input[type="file"] {
@@ -181,31 +197,39 @@ input[type="file"] {
 
 .result-box {
   text-align: center;
+  padding: 20px 0;
 }
 
 .prediction {
-  font-size: 36px;
+  font-size: 42px;
   font-weight: 800;
   color: #ef4444;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .confidence {
-  margin: 20px 0;
+  margin: 25px 0;
   color: #d1d5db;
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
 .progress {
   width: 100%;
-  height: 18px;
+  height: 20px;
   background: #111827;
   border-radius: 30px;
   overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 .progress-fill {
   width: 87%;
   height: 100%;
   background: linear-gradient(90deg, #22c55e, #4ade80);
+  transition: width 0.5s ease, background-color 0.3s ease;
 }
 
 /* INFO GRID */
@@ -279,9 +303,36 @@ footer {
 
 /* RESPONSIVE */
 
+@media (max-width: 1024px) {
+  .glass-card {
+    padding: 25px;
+  }
+}
+
 @media (max-width: 768px) {
   .hero h1 {
     font-size: 3rem;
+  }
+
+  .container {
+    width: 95%;
+    margin-top: -50px;
+  }
+
+  .glass-card {
+    padding: 20px;
+  }
+
+  .upload-area {
+    padding: 30px;
+  }
+
+  .upload-icon {
+    font-size: 50px;
+  }
+
+  .prediction {
+    font-size: 32px;
   }
 
   .flow {
@@ -291,5 +342,46 @@ footer {
   .line {
     width: 4px;
     height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .badge {
+    font-size: 0.9rem;
+  }
+
+  .glass-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .upload-area {
+    padding: 20px;
+  }
+
+  .upload-icon {
+    font-size: 40px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .prediction {
+    font-size: 24px;
+  }
+
+  .progress {
+    height: 16px;
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr;
   }
 }
